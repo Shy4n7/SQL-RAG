@@ -1,0 +1,101 @@
+Student Name,College,Department,Course,Trainer,Batch,Rating,Feedback Text
+Priya J,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Arun B,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B01,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Vikram J,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B02,5,Great support during project reviews. The feedback was very constructive.
+Manoj K,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Meera B,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,4,Helpful materials and exercises. Solid course structure and delivery.
+Vikram T,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Anjali M,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Manoj A,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Kavin N,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,2,Not enough support during lab hours. Students were left stuck on basic errors.
+Meera S,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,5,Really enjoyed the hands-on lab sessions on React. Concepts were made simple.
+Hari P,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,1,The class was messy. Trainer could not explain why standard loops failed to execute.
+Anjali B,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Manoj A,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B01,3,"The lecture content was good, but the lab session felt slightly rushed."
+Deepa T,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Manoj S,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B02,2,Not enough support during lab hours. Students were left stuck on basic errors.
+Kavin J,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Vikram A,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Deepa K,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,4,Very good mentoring. Coding examples were clear and easy to follow.
+Meera P,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,3,Average training. The slides could be better organized with cleaner diagrams.
+Manoj J,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,3,"The trainer knows the concepts well, but sometimes goes a bit fast."
+Priya K,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B02,3,Average training. The slides could be better organized with cleaner diagrams.
+Sowmya N,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B01,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Manoj J,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B01,3,"Doubt clearing was fine, but we need more coding examples in class."
+Hari J,Government College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,4,"The pacing was mostly fine, and the assignments were highly useful."
+Arun A,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B02,3,"Doubt clearing was fine, but we need more coding examples in class."
+Nisha J,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B02,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Rahul N,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Sowmya M,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,1,Very poor organization. The trainer was unprepared and could not run the demo.
+Rahul S,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,3,Average training. The slides could be better organized with cleaner diagrams.
+Deepa P,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,3,"Doubt clearing was fine, but we need more coding examples in class."
+Hari T,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,5,Excellent pace and clear code walk-throughs. The trainer is very supportive.
+Rajesh P,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,3,Average training. The slides could be better organized with cleaner diagrams.
+Manoj M,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,4,"The pacing was mostly fine, and the assignments were highly useful."
+Priya N,Government College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,4,Helpful materials and exercises. Solid course structure and delivery.
+Rahul B,Government College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,5,Great support during project reviews. The feedback was very constructive.
+Hari B,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B02,4,Very good mentoring. Coding examples were clear and easy to follow.
+Divya M,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Meera P,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,2,Not enough support during lab hours. Students were left stuck on basic errors.
+Sanjay P,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B01,2,Slides were messy and hard to read. Class started late on several occasions.
+Manoj M,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Hari R,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B02,4,"The pacing was mostly fine, and the assignments were highly useful."
+Nisha K,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Rahul S,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B01,5,Great support during project reviews. The feedback was very constructive.
+Rajesh M,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,4,Very good mentoring. Coding examples were clear and easy to follow.
+Anjali J,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B01,5,Excellent explanation of complex algorithms using real-world analogies.
+Vikram T,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B01,5,Great support during project reviews. The feedback was very constructive.
+Nisha B,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Manoj P,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Anjali K,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,2,The coding exercises were too advanced for beginners and needed more hints.
+Priya B,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Rajesh A,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B01,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Deepa M,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B02,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Nisha A,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Deepa J,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B01,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Hari K,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B01,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Anjali K,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B01,5,Great support during project reviews. The feedback was very constructive.
+Meera M,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Sowmya N,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Divya P,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Arun J,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,5,Excellent explanation of complex algorithms using real-world analogies.
+Meera K,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B01,2,Slides were messy and hard to read. Class started late on several occasions.
+Rahul J,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,5,Great support during project reviews. The feedback was very constructive.
+Vikram J,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B01,3,Average training. The slides could be better organized with cleaner diagrams.
+Rahul K,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B01,3,"The speed was moderate, but advanced topics like middleware were confusing."
+Arun T,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Arun A,Government College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Sowmya A,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B01,4,Helpful materials and exercises. Solid course structure and delivery.
+Anjali T,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B02,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Sowmya S,PSG College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Rahul P,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Rahul S,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B02,4,Clear and engaging delivery. The trainer is approachable and answers all doubts.
+Rajesh S,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Divya R,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,5,Excellent explanation of complex algorithms using real-world analogies.
+Sowmya K,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B02,4,"The pacing was mostly fine, and the assignments were highly useful."
+Kavin T,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B02,2,The coding exercises were too advanced for beginners and needed more hints.
+Arun S,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,5,Excellent pace and clear code walk-throughs. The trainer is very supportive.
+Meera R,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B02,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Rajesh T,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B01,5,Excellent explanation of complex algorithms using real-world analogies.
+Hari N,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,5,Really enjoyed the hands-on lab sessions on React. Concepts were made simple.
+Sanjay P,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,1,Very poor organization. The trainer was unprepared and could not run the demo.
+Vikram A,PSG College of Technology,Computer Applications,MCA,Dr. Kumar,MCA-2026-B02,3,Average training. The slides could be better organized with cleaner diagrams.
+Deepa A,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B01,5,Excellent explanation of complex algorithms using real-world analogies.
+Priya A,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,5,Excellent explanation of complex algorithms using real-world analogies.
+Nisha R,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B02,5,Really enjoyed the hands-on lab sessions on React. Concepts were made simple.
+Kavin P,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,2,Pacing was too fast. The trainer jumped straight to code without explaining basics.
+Sanjay M,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Divya M,PSG College of Technology,Computer Applications,MCA,Dr. Vikram,MCA-2026-B01,3,"Doubt clearing was fine, but we need more coding examples in class."
+Meera J,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,1,Worst experience. The slides did not match the syllabus and exercises were broken.
+Rajesh P,Government College of Technology,Information Technology,B.Tech IT,Prof. Priya S,B.TechIT-2026-B01,5,Great support during project reviews. The feedback was very constructive.
+Sanjay K,PSG College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B02,2,Pacing was too fast. The trainer jumped straight to code without explaining basics.
+Priya M,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B02,5,Really enjoyed the hands-on lab sessions on React. Concepts were made simple.
+Sowmya A,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Hari N,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,2,Slides were messy and hard to read. Class started late on several occasions.
+Kavin S,Government College of Technology,Information Technology,B.Tech IT,Dr. Vikram,B.TechIT-2026-B01,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Priya J,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Vikram,M.ScDataScience-2026-B02,5,Outstanding teaching! The explanation of database queries was incredibly clear.
+Sanjay J,Coimbatore Institute of Technology,Data Science,M.Sc Data Science,Dr. Arjun,M.ScDataScience-2026-B02,4,Good practical sessions. The exercises helped consolidate the lecture concepts.
+Sowmya J,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,4,Helpful materials and exercises. Solid course structure and delivery.
+Anjali P,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B01,4,Helpful materials and exercises. Solid course structure and delivery.
+Anjali S,Government College of Technology,Computer Science,B.E. Computer Science,Dr. Arjun,B.E.ComputerScience-2026-B02,5,Really enjoyed the hands-on lab sessions on React. Concepts were made simple.
+Sanjay P,Coimbatore Institute of Technology,Computer Science & Engineering,B.E. Computer Science,Dr. Kumar,B.E.ComputerScience-2026-B01,3,"The trainer knows the concepts well, but sometimes goes a bit fast."

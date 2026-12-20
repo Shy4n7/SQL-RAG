@@ -109,7 +109,7 @@ def main():
     print("\033[96mInitializing SQL Chatbot...\033[0m")
     
     try:
-        llm = GoogleGenAI(model="models/gemini-3.1-flash-lite", api_key=api_key)
+        llm = GoogleGenAI(model="gemini-3.1-flash-lite", api_key=api_key)
         Settings.llm = llm
         Settings.embed_model = MockEmbedding(embed_dim=768)
     except Exception as e:
@@ -167,16 +167,11 @@ def main():
                 "(e.g., column_name LIKE '%search_term%') instead of direct equality (=).\n"
                 "- Correct any obvious spelling errors or typos in search terms (e.g., 'aksh' to 'Akash') "
                 "to match the context of the database tables before writing the SQL query.\n"
+                "- When computing average values (e.g., average ratings), always use ROUND(AVG(...), 1) in SQL and format answers to 1 decimal place.\n"
                 "- If the question asks for information or metrics that are not stored in any of the tables "
                 "(such as salary, age, location, or schedule), do not guess or write a filter on unrelated columns like name. "
                 "Instead, write a query that returns a constant string explaining the limitation "
-                "(e.g., SELECT 'unsupported_query_salary_not_in_database') so the final answer can explain "
-                "the database doesn't store this info.\n\n"
-                "You are required to use the following format, each taking one line:\n\n"
-                "Question: Question here\n"
-                "SQLQuery: SQL Query to run\n"
-                "SQLResult: Result of the SQLQuery\n"
-                "Answer: Final answer here\n\n"
+                "Only write the SQL Query to execute for the database.\n\n"
                 "Only use tables listed below.\n"
                 "{schema}\n\n"
                 "Question: {query_str}\n"
