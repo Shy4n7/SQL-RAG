@@ -1,12 +1,41 @@
 # SQL RAG Chatbot
 
-An intelligent, secure, and highly optimized SQLite database chatbot built with **LlamaIndex** and **Google Gemini** (`gemini-3.1-flash-lite`) utilizing Google's latest unified **Google GenAI SDK**. It features a hybrid role-based flow that separates Admin and Trainer experiences for speed, security, and accuracy.
+**A command line chatbot that answers questions about a training feedback database, with access rules enforced by SQLite instead of by the prompt.**
 
----
+Built with LlamaIndex and Google Gemini. Admins can query everything. Trainers can only see their own feedback, without student names.
 
-## Architecture
+## Why it is interesting
 
-Our secure hybrid pipeline processes user inputs differently based on the authenticated role:
+Text-to-SQL lets a language model write the query, so telling the model "do not show other trainers" is not real protection. Here the restricted data is not reachable from the session at all:
+
+- The database is opened read-only.
+- Each session gets temporary views with only the rows and columns that role may see.
+- A SQLite authorizer blocks any direct read of the tables behind those views.
+
+## Results
+
+These queries were run directly in a trainer session (trainer 1), as if the model had written them:
+
+| Query | Result |
+|---|---|
+| `SELECT id, rating FROM v_feedback LIMIT 2` | Works, returns the trainer's own rows |
+| `SELECT student_name FROM v_feedback` | Blocked: `no such column: student_name` |
+| `SELECT * FROM v_feedback WHERE trainer_id = 4` | Returns no rows |
+| `SELECT * FROM main.feedback` | Blocked: `access to feedback.id is prohibited` |
+| `DELETE FROM main.feedback` | Blocked: `attempt to write a readonly database` |
+| `DROP TABLE main.trainers` | Blocked: `attempt to write a readonly database` |
+
+Answer quality and response time have not been benchmarked.
+
+## Features
+
+- **Two roles.** Admins query all data. Trainers get a chat grounded only in their own profile and feedback.
+- **Fewer model calls.** Admin sessions start with the last three months of feedback in the prompt, so recent questions need one call. Older or aggregate questions fall back to text-to-SQL.
+- **Follow-up questions.** The last five exchanges are kept, so "what about the others?" works.
+- **Typo handling.** The login does fuzzy name matching, and the SQL prompt asks for partial matches.
+- **Rate limit retries** when Gemini returns a 429 error.
+
+## How it works
 
 ```mermaid
 flowchart TD
@@ -56,35 +85,9 @@ flowchart TD
     class FallbackSQL,RunSQL sqlPath
 ```
 
----
+## Database
 
-## Key Features
-
-1. **Role-Based Access Control (RBAC)**:
-   - Enforces user access limits directly at CLI startup.
-   - **Admin**: Full database access. Can query all fields, including student evaluation feedback names.
-   - **Trainer**: Restricted self-access. Dynamic temp views filter records by the trainer's authenticated ID, and completely exclude the `student_name` column from the feedback schema. This prevents trainers from accessing other trainers' data or viewing student names under any circumstances.
-2. **Admin Smart Fallback (1-2 API Calls)**:
-   - At startup, the chatbot loads **3 months of recent feedback** and all trainer profile data directly into the LLM system context.
-   - If the user asks a question about the last 3 months, profile info, or general conversational questions, the LLM answers directly in **1 API Call** (fast response, low latency).
-   - If the question requires historical data beyond 3 months, the LLM outputs a `NEED_SQL:` trigger, prompting the python backend to run the LlamaIndex Text-to-SQL engine over the SQLite database.
-3. **Trainer Context-Based LLM (1 API Call)**:
-   - Bypasses Text-to-SQL query compilation to ensure 100% accuracy and custom styling.
-   - Loads the trainer's profile, attendance, and feedback once at startup and places it in-context.
-   - Generates friendly, highly personalized responses (addresses the user as "you" or by their name) in **1 API Call**.
-4. **Tone & Style Constraints**:
-   - Instructs the LLM to write brief, direct, and factual responses.
-   - Eliminates excessive flowery praise or long-winded moral support statements, resulting in a cleaner output that saves up to 40% of generation token usage.
-5. **Read-Only Database Enforcement (Safety)**:
-   - Connects to SQLite in read-only mode (`mode=ro&uri=true`) to block mutating operations (such as `DROP`, `DELETE`, or `INSERT`) at the database driver level.
-6. **Rate-Limit Resilience (Auto-Retries)**:
-   - Implements a network retry wrapper that intercepts `429 ResourceExhausted` rate limit exceptions on free-tier keys, sleeping briefly and retrying automatically instead of crashing.
-
----
-
-## Database Schema
-
-The database `profice.db` contains two tables:
+`create_db.py` builds `profice.db` with invented sample data.
 
 ```mermaid
 erDiagram
@@ -105,73 +108,39 @@ erDiagram
     trainers ||--o{ feedback : "receives"
 ```
 
----
+## Tech stack
 
-## Setup & Running
+Python, LlamaIndex, Google Gemini (`gemini-3.1-flash-lite`), SQLAlchemy, SQLite
 
-### 1. Clone the repository
+## How to run
+
+You need Python 3.10 or newer and a [Gemini API key](https://aistudio.google.com/apikey).
+
 ```bash
 git clone https://github.com/Shy4n7/SQL-RAG.git
 cd SQL-RAG
-```
-
-### 2. Install Dependencies
-```bash
 pip install -r requirements.txt
-```
-
-### 3. Initialize the Database
-Run the schema creation script to generate `profice.db` and insert seed records:
-```bash
 python create_db.py
-```
-
-### 4. Configure Gemini API Key
-Create a `.env` file in the root directory:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-### 5. Start the Chatbot
-Start the interactive terminal CLI session:
-```bash
+cp .env.example .env    # then add your key
 python sql_chatbot.py
 ```
-Upon startup, the CLI will prompt you to select your access role (**Admin** or **Trainer**) before launching the chat loop.
 
-Type `exit` or `quit` to stop the loop.
+Choose Admin or Trainer (for example, `Akash K`), then ask a question. Type `exit` to stop.
 
----
+## Limitations
 
-## The Journey & Challenges Faced
+- **There is no real login.** The role is picked from a menu, so anyone can choose Admin. The project shows how to limit what a role can read, not how to prove who someone is.
+- The sample dates are fixed in 2026. As time passes, fewer rows fall inside the three-month window and more questions use the SQL path.
+- There are no automated tests yet.
 
-Building this chatbot was an iterative process of solving progressive challenges, starting from basic API connectivity to advanced performance optimization and database security:
+## What I learned
 
-### Phase 1: The Initial Setup & API Transition
-* **The Deprecation Trap**: 
-  * *Challenge*: The project initially relied on the legacy `llama-index-llms-gemini` library, which led to import errors and deprecation conflicts during environment setup.
-  * *Lesson learned*: Migrated the codebase to the modern, unified `llama-index-llms-google-genai` package and integrated the official Google GenAI SDK.
-* **Database Safety**:
-  * *Challenge*: Standard LLM database connections can allow malicious users to write prompts that modify the database (e.g., SQL injections like *"delete the feedback table"*).
-  * *Lesson learned*: Configured the SQLAlchemy engine connection parameters to strictly enforce a Read-Only mode (`mode=ro&uri=true`) at the SQLite driver level, blocking any mutating operations.
+- **Put access rules in the database, not the prompt.** Temporary views and an authorizer hold even if the model writes a hostile query.
+- **Text-to-SQL is not always the right tool.** It took three model calls per message. Loading a small recent slice into the prompt answers common questions in one.
+- **Follow-up questions need rewriting.** "What is his attendance?" means nothing to a SQL generator until it is turned into a full question.
+- **Exact matching breaks on real input.** People type "aksh" for "Akash", so partial and fuzzy matching matter.
+- **Libraries move quickly.** I had to move from `llama-index-llms-gemini` to `llama-index-llms-google-genai` after the older package was deprecated.
 
-### Phase 2: Resolving Conversational Context & Memory
-* **Pronoun Resolution (Memory Loss)**:
-  * *Challenge*: If a user asked *"Who got the best rating?"* followed by *"what about the others?"* or *"what is his attendance?"*, the Text-to-SQL engine failed because it had no memory of previous questions.
-  * *Lesson learned*: Implemented a rolling context memory buffer and taught the LLM to rewrite consecutive prompts into standalone, self-contained questions before sending them to the database.
-* **Fuzzy Matches & Typo Tolerance**:
-  * *Challenge*: If a user asked about `aksh` or `Akash`, standard SQL translation wrote strict equality filters (`WHERE name = 'aksh'`), returning empty results due to exact name mismatches.
-  * *Lesson learned*: Custom-tailored the LlamaIndex Text-to-SQL prompt templates to guide the LLM to use `LIKE` wildcards and partial matches. We also added fuzzy text matching during CLI authentication to handle trainer name typos gracefully.
+## License
 
-### Phase 3: Securing the Data (RBAC)
-* **Context Leakage between Roles**:
-  * *Challenge*: Restricting access scopes so trainers could not query other trainers' metrics or see student names (to preserve evaluation anonymity), while allowing admins full access.
-  * *Lesson learned*: Avoided complex application-level filters. Instead, implemented runtime SQLite isolation using temporary views (`CREATE TEMP VIEW v_trainers` / `v_feedback`) dynamically generated at session startup depending on the authenticated role.
-
-### Phase 4: Performance & Cost Optimization
-* **The Latency Problem (3 API Calls per Message)**:
-  * *Challenge*: Every user input took 4+ seconds because it triggered multiple sequential API calls (Classification $\rightarrow$ SQL Translation $\rightarrow$ Response Synthesis). This was slow and expensive.
-  * *Solution*: Implemented a **Smart Fallback Architecture** for the Admin and **Direct Context LLM** for Trainers. By fetching and loading a 3-month snapshot of recent data into the prompt context at startup, chitchat and recent queries are solved instantly in **1 API call** (latency <1.5s). Only historical queries fall back to SQL translation.
-* **LLM Verbosity and Token Waste**:
-  * *Challenge*: The model default behavior was too wordy, outputting excessive fluff and conversational filler (e.g., *"every great educator uses those insights to refine their craft..."*), inflating token costs.
-  * *Solution*: Wrote strict custom prompt guidelines to restrict output formatting, ensuring the chatbot stays concise, direct, and focused solely on factual database results.
+[MIT](LICENSE)

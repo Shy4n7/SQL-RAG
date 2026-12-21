@@ -1,7 +1,6 @@
 import os
 import sys
 import time
-import json
 import sqlite3
 import difflib
 from dotenv import load_dotenv
@@ -31,14 +30,6 @@ def safe_llm_complete(prompt, retries=3, delay=5):
                     time.sleep(delay)
                     continue
             raise e
-
-def parse_json_response(text):
-    text = text.strip()
-    if text.startswith("```json"):
-        text = text[7:]
-    if text.endswith("```"):
-        text = text[:-3]
-    return json.loads(text.strip())
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
