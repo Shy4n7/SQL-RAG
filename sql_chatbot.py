@@ -10,15 +10,21 @@ from llama_index.core import SQLDatabase, Settings, PromptTemplate
 from llama_index.core.embeddings import MockEmbedding
 from llama_index.llms.google_genai import GoogleGenAI
 from llama_index.core.query_engine import NLSQLTableQueryEngine
+from db_guard import Guard, check_query
 
 load_dotenv()
 
-def sqlite_authorizer(action, arg1, arg2, dbname, source):
-    if action == sqlite3.SQLITE_READ:
-        table_name = arg1
-        if table_name in ["trainers", "feedback"] and (not source or source.strip() == ""):
-            return sqlite3.SQLITE_DENY
-    return sqlite3.SQLITE_OK
+class GuardedSQLDatabase(SQLDatabase):
+    """Runs the SQL that the model writes with the guard locked."""
+
+    def __init__(self, engine, guard, **kwargs):
+        super().__init__(engine, **kwargs)
+        self._guard = guard
+
+    def run_sql(self, command):
+        check_query(command)
+        with self._guard.locked():
+            return super().run_sql(command)
 
 def safe_llm_complete(prompt, retries=3, delay=5):
     for i in range(retries):
@@ -118,22 +124,19 @@ def main():
         
     try:
         engine = create_engine(f"sqlite:///file:{db_file}?mode=ro&uri=true")
+        guard = Guard()
+
         @event.listens_for(engine, "connect")
         def set_sqlite_authorizer(dbapi_connection, connection_record):
-            dbapi_connection.set_authorizer(sqlite_authorizer)
+            dbapi_connection.set_authorizer(guard.authorize)
 
         with engine.begin() as conn:
-            conn.execute(text("DROP VIEW IF EXISTS temp.v_trainers"))
-            conn.execute(text("DROP VIEW IF EXISTS temp.v_feedback"))
-            if role == "admin":
-                conn.execute(text("CREATE TEMP VIEW v_trainers AS SELECT id, name, department, attendance FROM trainers"))
-                conn.execute(text("CREATE TEMP VIEW v_feedback AS SELECT id, trainer_id, student_name, feedback_text, rating, created_at FROM feedback"))
-            else:
-                conn.execute(text(f"CREATE TEMP VIEW v_trainers AS SELECT id, name, department, attendance FROM trainers WHERE id = {trainer_id}"))
-                conn.execute(text(f"CREATE TEMP VIEW v_feedback AS SELECT id, trainer_id, feedback_text, rating, created_at FROM feedback WHERE trainer_id = {trainer_id}"))
-        
-        sql_database = SQLDatabase(
+            for statement in guard.view_statements(role, trainer_id):
+                conn.execute(text(statement))
+
+        sql_database = GuardedSQLDatabase(
             engine,
+            guard,
             schema="temp",
             include_tables=["v_trainers", "v_feedback"],
             view_support=True

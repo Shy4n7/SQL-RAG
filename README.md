@@ -63,7 +63,7 @@ flowchart TD
 1. **Role-Based Access Control (RBAC)**:
    - Enforces user access limits directly at CLI startup.
    - **Admin**: Full database access. Can query all fields, including student evaluation feedback names.
-   - **Trainer**: Restricted self-access. Dynamic temp views filter records by the trainer's authenticated ID, and completely exclude the `student_name` column from the feedback schema. This prevents trainers from accessing other trainers' data or viewing student names under any circumstances.
+   - **Trainer**: Restricted self-access. Dynamic temp views filter records by the trainer's authenticated ID, and completely exclude the `student_name` column from the feedback schema. This prevents trainers from accessing other trainers' data or viewing student names through a query. The CLI trusts the role and name typed at startup and has no passwords, so put it behind a real login before giving it to other people.
 2. **Admin Smart Fallback (1-2 API Calls)**:
    - At startup, the chatbot loads **3 months of recent feedback** and all trainer profile data directly into the LLM system context.
    - If the user asks a question about the last 3 months, profile info, or general conversational questions, the LLM answers directly in **1 API Call** (fast response, low latency).
@@ -77,7 +77,10 @@ flowchart TD
    - Eliminates excessive flowery praise or long-winded moral support statements, resulting in a cleaner output that saves up to 40% of generation token usage.
 5. **Read-Only Database Enforcement (Safety)**:
    - Connects to SQLite in read-only mode (`mode=ro&uri=true`) to block mutating operations (such as `DROP`, `DELETE`, or `INSERT`) at the database driver level.
-6. **Rate-Limit Resilience (Auto-Retries)**:
+6. **Locked Text-to-SQL (`db_guard.py`)**:
+   - SQL written by the model runs behind a SQLite authorizer. It can only read `v_trainers` and `v_feedback`, never the real tables, the schema tables or a view it makes itself.
+   - Naming a `WITH` clause after a view, or creating a temporary view, used to get past the first version of this lock. Both are now refused and covered by tests.
+7. **Rate-Limit Resilience (Auto-Retries)**:
    - Implements a network retry wrapper that intercepts `429 ResourceExhausted` rate limit exceptions on free-tier keys, sleeping briefly and retrying automatically instead of crashing.
 
 ---
@@ -140,6 +143,12 @@ python sql_chatbot.py
 Upon startup, the CLI will prompt you to select your access role (**Admin** or **Trainer**) before launching the chat loop.
 
 Type `exit` or `quit` to stop the loop.
+
+### 6. Run the Tests
+The security tests need no API key or extra packages:
+```bash
+python -m unittest
+```
 
 ---
 
